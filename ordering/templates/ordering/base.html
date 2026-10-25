@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}SaigonBite OFDH{% endblock %}</title>
+  <style>
+    :root { --ink:#15181d; --muted:#6b7280; --line:#d7dce3; --bg:#ffffff; --panel:#f7f9fb; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+           color:var(--ink); background:var(--bg); line-height:1.5; }
+    header { border-bottom:1px solid var(--line); padding:14px 20px; }
+    header strong { letter-spacing:-0.2px; }
+    header span { color:var(--muted); font-size:14px; }
+    main { max-width:860px; margin:0 auto; padding:24px 20px 48px; }
+    h1 { font-size:24px; margin:0 0 4px; letter-spacing:-0.3px; }
+    h2 { font-size:17px; margin:28px 0 10px; }
+    .sub { color:var(--muted); margin:0 0 20px; font-size:14px; }
+    table { width:100%; border-collapse:collapse; font-size:14px; }
+    th,td { border:1px solid var(--line); padding:8px 10px; text-align:left; }
+    th { background:var(--panel); font-weight:600; }
+    a { color:#1d4ed8; }
+    .empty { color:var(--muted); font-style:italic; }
+    .note { background:var(--panel); border-left:3px solid var(--muted);
+            padding:10px 14px; font-size:13px; color:#374151; margin:20px 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>SaigonBite OFDH</strong> &nbsp; <span>Team XX · RAD Sem01_2627 · Iteration 1 skeleton</span>
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+</body>
+</html>

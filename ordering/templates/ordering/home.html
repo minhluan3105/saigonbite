@@ -1,0 +1,36 @@
+{% extends "ordering/base.html" %}
+{% block content %}
+<h1>Hubs</h1>
+<p class="sub">Bộ khung Iteration 1. Màn hình đặt hàng (UC #3) dựng ở D3–D4.</p>
+
+<table>
+  <tr><th>Hub</th><th>Quận</th><th>Công suất</th><th>Thực đơn</th></tr>
+  {% for hub in hubs %}
+    <tr>
+      <td>{{ hub.name }}</td>
+      <td>{{ hub.district }}</td>
+      <td>{{ hub.capacity_units }}</td>
+      <td><a href="{% url 'ordering:hub-menu' hub.id %}">Xem</a></td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="4" class="empty">Chưa có hub nào. Chạy: python manage.py seed_demo</td></tr>
+  {% endfor %}
+</table>
+
+<h2>Đơn gần nhất</h2>
+<table>
+  <tr><th>#</th><th>Khách</th><th>Hub</th><th>Trạng thái</th><th>Tổng</th></tr>
+  {% for order in recent_orders %}
+    <tr>
+      <td>{{ order.id }}</td><td>{{ order.customer }}</td><td>{{ order.hub.name }}</td>
+      <td>{{ order.get_status_display }}</td><td>{{ order.total }} đ</td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="5" class="empty">Chưa có đơn nào.</td></tr>
+  {% endfor %}
+</table>
+
+<p class="note">Ba lớp: template và form là <em>view</em> · <code>views.py</code> là
+<em>controller</em> · <code>ordering/domain/</code> là <em>domain</em> ·
+<code>ordering/data/</code> và <code>models.py</code> là <em>data access</em>.</p>
+{% endblock %}
