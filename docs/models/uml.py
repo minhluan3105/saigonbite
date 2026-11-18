@@ -29,7 +29,8 @@ class SVG:
 
     def text(self, x, y, s, size=12, anchor="start", weight="normal", style="normal", color=INK):
         self.add(f'<text x="{x:.1f}" y="{y:.1f}" font-family="{FONT}" font-size="{size}" '
-                 f'text-anchor="{anchor}" font-weight="{weight}" font-style="{style}" fill="{color}">{t(s)}</text>')
+                 f'text-anchor="{anchor}" font-weight="{weight}" font-style="{style}" fill="{color}" '
+                 f'stroke="white" stroke-width="3.2" stroke-linejoin="round" paint-order="stroke">{t(s)}</text>')
 
     def rect(self, x, y, w, h, fill=FILL, stroke=INK, rx=0, dash=None, sw=1.2):
         d = f' stroke-dasharray="{dash}"' if dash else ""
@@ -123,13 +124,13 @@ def sequence(title, author, participants, steps, width=None, actor_kinds=None, n
         x = xs[k]
         if actor_kinds.get(k) == "actor":
             stick(g, x, top + 2, 0.8)
-            g.text(x, top + 62, lab, 11.5, "middle", "bold")
+            g.text(x, top + 62, lab, 13, "middle", "bold")
         else:
-            lines = wrap(lab, 22)
-            bw = max(110, min(gap - 10, 7.2 * max(len(l) for l in lines) + 18))
-            g.rect(x - bw / 2, top + 14, bw, 20 + 14 * len(lines), FILL2)
+            lines = wrap(lab, 18)
+            bw = max(110, min(gap - 8, 8.2 * max(len(l) for l in lines) + 18))
+            g.rect(x - bw / 2, top + 12, bw, 20 + 16 * len(lines), FILL2)
             for i, l in enumerate(lines):
-                g.text(x, top + 30 + 14 * i, l, 11.5, "middle", "bold")
+                g.text(x, top + 29 + 16 * i, l, 13, "middle", "bold")
     y0 = top + 80
     li = len(g.parts)
     y = y0 + 14
@@ -142,38 +143,41 @@ def sequence(title, author, participants, steps, width=None, actor_kinds=None, n
             mk = "open" if kind == "ret" else "filled"
             g.line(a, y, b, y, dash=dash, end=mk)
             mid = (a + b) / 2
-            g.text(mid, y - 5, lab, 11, "middle", style="italic" if kind == "ret" else "normal")
-            y += 34
+            anc = "middle"
+            if len(lab) * 7.4 > abs(b - a) - 14:
+                mid, anc = min(a, b) + 8, "start"
+            g.text(mid, y - 6, lab, 13.5, anc, style="italic" if kind == "ret" else "normal")
+            y += 40
         elif kind == "self":
             a, lab = xs[s[1]], s[2]
             g.poly([(a, y), (a + 38, y), (a + 38, y + 22), (a + 4, y + 22)], end="filled")
-            g.text(a + 44, y + 14, lab, 11)
-            y += 68
+            g.text(a + 44, y + 15, lab, 13.5)
+            y += 72
         elif kind == "frame":
             frames.append({"kind": s[1], "guard": s[2], "y": y - 18, "elses": []})
-            y += 20
+            y += 24
         elif kind == "else":
             frames[-1]["elses"].append((y - 14, s[1]))
             y += 18
         elif kind == "note":
-            g.text(xs[s[1]] + 8, y - 4, s[2], 10.5, style="italic", color="#5a6570")
-            y += 22
+            g.text(xs[s[1]] + 8, y - 4, s[2], 12.5, style="italic", color="#5a6570")
+            y += 26
         elif kind == "end":
             f = frames.pop()
             depth = len(frames)
             x1 = 22 + depth * 8
             x2 = W - 18 - depth * 8
             g.rect(x1, f["y"], x2 - x1, y - f["y"] - 8, fill="none", stroke="#55606b", sw=1)
-            lw = 9 + 7 * len(f["kind"])
+            lw = 10 + 8.5 * len(f["kind"])
             g.add(f'<path d="M{x1},{f["y"]} h{lw} v12 l-6,6 h-{lw-6} z" fill="#e9edf2" stroke="#55606b"/>')
-            g.text(x1 + 4, f["y"] + 13, f["kind"], 10.5, weight="bold")
-            g.text(x1 + lw + 6, f["y"] + 13, f"[{f['guard']}]", 10.5, style="italic")
+            g.text(x1 + 4, f["y"] + 13, f["kind"], 12, weight="bold")
+            g.text(x1 + lw + 6, f["y"] + 14, f"[{f['guard']}]", 12.5, style="italic")
             for ey, guard in f["elses"]:
                 g.line(x1, ey, x2, ey, dash="6,3", color="#55606b")
-                g.text(x1 + 6, ey + 13, f"[{guard}]", 10.5, style="italic")
+                g.text(x1 + 6, ey + 15, f"[{guard}]", 12.5, style="italic")
             y += 6
     if note:
-        g.text(14, y + 22, note, 10.5, style="italic", color="#5a6570")
+        g.text(14, y + 22, note, 12, style="italic", color="#5a6570")
     g.h = y + 30
     for k, _ in participants:
         g.parts.insert(li, f'<line x1="{xs[k]:.1f}" y1="{y0-8:.1f}" x2="{xs[k]:.1f}" y2="{y+6:.1f}" stroke="{GREY}" stroke-width="1" stroke-dasharray="5,4"/>')
