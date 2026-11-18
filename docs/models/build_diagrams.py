@@ -190,22 +190,22 @@ def use_case_diagram():
     actors = {
         "cust": ("Customer", 60, 250), "loc": ("Local\ncustomer", 30, 470), "tour": ("Tourist", 120, 470),
         "kit": ("Kitchen\nstaff", 60, 640),
-        "adm": ("Administrator", 1130, 120), "man": ("Manager", 1130, 400), "pay": ("«system»\nPayment\nservice", 1130, 620),
+        "adm": ("Administrator", 1130, 40), "man": ("Manager", 1130, 610), "pay": ("«system»\nPayment\nservice", 1130, 420),
     }
     ucs = {
         "u3": ("UC3 Place an order\n523V0010", 470, 230, 230, True),
         "u7": ("UC7 Confirm or reject\nan incoming order · 523V0010", 470, 660, 270, True),
         "u14": ("UC14 Manage brands\nand menu items · 523K0036", 820, 160, 250, True),
-        "u16": ("UC16 Produce management\nreports · 523K0036", 820, 430, 260, True),
+        "u16": ("UC16 Produce management\nreports · 523K0036", 820, 560, 260, True),
         "vou": ("Apply voucher", 330, 120, 150),
         "pr": ("Price order", 620, 330, 140),
         "u1": ("UC1 Register, manage\naddresses (support)", 300, 380, 200),
         "u5": ("UC5 Cancel order\n(support)", 300, 520, 170),
         "u9": ("UC9 Manage item\navailability (support)", 690, 760, 210),
-        "u13": ("UC13 Manage hubs\n(support)", 830, 290, 170),
+        "u13": ("UC13 Manage hubs\n(support)", 830, 275, 170),
         "u15": ("UC15 Manage vouchers\n(support)", 980, 60, 190),
         "u8": ("UC8 Prepare, mark\nready (support)", 470, 790, 180),
-        "u17": ("Manage staff accounts\n(support)", 980, 560, 190),
+        "u17": ("Manage staff accounts\n(support)", 980, 335, 190),
     }
     links = [("cust", "u3", "assoc"), ("cust", "u1", "assoc"), ("cust", "u5", "assoc"),
              ("loc", "cust", "gen"), ("tour", "cust", "gen"),

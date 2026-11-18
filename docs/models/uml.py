@@ -438,7 +438,8 @@ def usecases(title, author, actors, ucs, links, boundary, W, H, legend=None):
     g.text(bx + 10, by + 20, blabel, 13, weight="bold")
     geo = {}
     for k, (lab, x, y) in actors.items():
-        geo[k] = (x, y + 30, 40, 70, "rect")
+        nl = len(lab.split("\n"))
+        geo[k] = (x, y + 33 + 7 * nl, 56, 82 + 14 * nl, "rect")  # stick figure plus its name
     for k, u in ucs.items():
         lab, cx, cy, w = u[0], u[1], u[2], u[3]
         lines = lab.split("\n")
@@ -455,7 +456,12 @@ def usecases(title, author, actors, ucs, links, boundary, W, H, legend=None):
             g.line(*p1, *p2, end="tri")
         else:
             g.line(*p1, *p2, dash="6,4", end="open")
-            g.text((p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2 - 4, f"«{kind}»", 10.5, "middle", style="italic")
+            dx, dy = p2[0] - p1[0], p2[1] - p1[1]
+            ln = math.hypot(dx, dy) or 1
+            nx, ny = -dy / ln, dx / ln
+            if (ny > 0) == (kind == "extend"):
+                nx, ny = -nx, -ny
+            g.text((p1[0] + p2[0]) / 2 + nx * 14, (p1[1] + p2[1]) / 2 + ny * 14, f"«{kind}»", 11, "middle", style="italic")
     for k, (lab, x, y) in actors.items():
         stick(g, x, y)
         for j, l in enumerate(lab.split("\n")):
