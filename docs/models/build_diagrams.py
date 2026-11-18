@@ -93,12 +93,12 @@ def gantt():
         ("  I2 Analysis + design UC3, UC7, UC14, UC16", date(2026, 11, 9), date(2026, 11, 18), "#d6e6f5", False),
         ("Part 2 submission (report I–III, pptx, log)", date(2026, 11, 18), date(2026, 11, 18), "#c0392b", False),
         ("Sprint review (online)", date(2026, 11, 23), date(2026, 11, 23), "#c0392b", False),
-        ("Sprint 2 (Part 3): build, test, deploy", date(2026, 11, 19), date(2026, 11, 30), "#a8d5a2", True),
-        ("  I3 Build UC3 + UC7 (Order lifecycle)", date(2026, 11, 19), date(2026, 11, 25), "#d9eed6", False),
-        ("  I4 Build UC14 + UC16, tests, release", date(2026, 11, 24), date(2026, 11, 30), "#d9eed6", False),
-        ("Sprint 3 (Final): integrate + present", date(2026, 12, 1), date(2026, 12, 12), "#f3c98b", True),
-        ("  I5 Integrate, UI in Figma, feedback", date(2026, 12, 1), date(2026, 12, 6), "#fbe6c6", False),
-        ("  I6 Final report + 15-min video", date(2026, 12, 6), date(2026, 12, 12), "#fbe6c6", False),
+        ("Sprint 2 (Part 3): build, test, deploy", date(2026, 11, 19), date(2026, 11, 29), "#a8d5a2", True),
+        ("  I3 Build UC3 + UC7 (Order lifecycle)", date(2026, 11, 19), date(2026, 11, 24), "#d9eed6", False),
+        ("  I4 Build UC14 + UC16, tests, release", date(2026, 11, 25), date(2026, 11, 29), "#d9eed6", False),
+        ("Sprint 3 (Final): integrate + present", date(2026, 11, 30), date(2026, 12, 7), "#f3c98b", True),
+        ("  I5 Integrate, UI in Figma, feedback", date(2026, 11, 30), date(2026, 12, 4), "#fbe6c6", False),
+        ("  I6 Final report + 15-min video", date(2026, 12, 5), date(2026, 12, 7), "#fbe6c6", False),
     ]
     y = 74
     for lab, a, b, col, bold in rows:
@@ -110,7 +110,7 @@ def gantt():
         else:
             g.rect(X(a), y + 3, max(X(b + timedelta(days=1)) - X(a), 4), 16, fill=col, stroke="#7b8794", rx=3)
         y += 28
-    g.text(20, 410, "Dates after the lecturer's mail of 3 Nov 2026 (Agile, 3 sprints; final due 12 Dec). "
+    g.text(20, 410, "Dates from the lecturer's mail of 3 Nov 2026 and the eLearning schedule (Part 3 due 29 Nov, final due 7 Dec). "
            "Sprint 1 slipped: most analysis/design was compressed into 16–18 Nov (see retrospective).",
            10.5, style="italic", color="#4b5563")
     save("i_gantt", g)
