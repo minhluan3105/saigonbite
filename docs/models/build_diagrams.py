@@ -789,5 +789,5 @@ if __name__ == "__main__":
     # sizes for the renderer
     with open(os.path.join(OUT, "sizes.txt"), "w") as fh:
         for k, g in DIAGRAMS.items():
-            fh.write(f"{k} {int(g.w)} {int(g.h)}\n")
+            fh.write(f"{k} {int(g.w)} {int(getattr(g, 'rh', g.h))}\n")
     print(len(DIAGRAMS), "diagrams")

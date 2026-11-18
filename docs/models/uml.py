@@ -59,11 +59,18 @@ class SVG:
 <marker id="odiamond" viewBox="0 0 20 12" refX="19" refY="6" markerWidth="20" markerHeight="12" orient="auto-start-reverse"><path d="M1,6 L10,1 L19,6 L10,11 z" fill="white" stroke="{INK}"/></marker>
 </defs>'''
         head = ""
+        extra = 0
         if self.title:
             head += (f'<text x="14" y="22" font-family="{FONT}" font-size="15" font-weight="bold" fill="{INK}">{t(self.title)}</text>')
         if self.author:
-            head += (f'<text x="{self.w-14}" y="22" font-family="{FONT}" font-size="11" text-anchor="end" fill="#4a5560">{t(self.author)}</text>')
-        return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{self.w}" height="{self.h}" viewBox="0 0 {self.w} {self.h}">'
+            clash = len(self.title) * 8.6 + len(self.author) * 6.0 + 50 > self.w
+            if clash:
+                extra = 24
+            ay = self.h + 16 if clash else 22
+            head += (f'<text x="{self.w-14}" y="{ay}" font-family="{FONT}" font-size="11" text-anchor="end" fill="#4a5560">{t(self.author)}</text>')
+        H = self.h + extra
+        self.rh = H
+        return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{self.w}" height="{H}" viewBox="0 0 {self.w} {H}">'
                 f'{defs}<rect width="100%" height="100%" fill="white"/>{head}{"".join(self.parts)}</svg>')
 
 
