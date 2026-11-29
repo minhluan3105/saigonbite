@@ -1,4 +1,4 @@
-# python manage.py test ordering -v 2   (29/11/2026 21:41, commit 97f4532)
+# python manage.py test ordering -v 2   (29/11/2026 21:57, commit ac03516)
 
 Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
 test_INT_TC01_one_order_from_customer_to_kitchen_and_back (ordering.tests.test_integration.OneOrderThroughUC3AndUC7.test_INT_TC01_one_order_from_customer_to_kitchen_and_back)
@@ -33,7 +33,7 @@ test_UC3_TC03_price_breakdown_rules (ordering.tests.test_uc3_place_order.Pricing
 UC3-TC03 | PricingPolicy computes fee, surcharge, quiet-hub and voucher discounts (FR-03) ... ok
 
 ----------------------------------------------------------------------
-Ran 15 tests in 4.065s
+Ran 15 tests in 3.134s
 
 OK
 Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
