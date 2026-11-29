@@ -7,8 +7,11 @@ Controllers hold no business rule and never touch the ORM: rules are in
 ordering/domain/, data access in ordering/data/.
 """
 
+import functools
+
 from django.contrib import messages
-from django.http import HttpResponseForbidden, JsonResponse
+from django.core.exceptions import ObjectDoesNotExist
+from django.http import Http404, HttpResponseBadRequest, JsonResponse
 from django.shortcuts import redirect, render
 from django.urls import reverse
 
@@ -28,9 +31,19 @@ from ordering.domain.place_order import (
 CART = "cart"
 
 
+def not_found_as_404(method):
+    """A hub or order number that does not exist is a 404 page, not a server error."""
+    @functools.wraps(method)
+    def wrapper(*args, **kwargs):
+        try:
+            return method(*args, **kwargs)
+        except ObjectDoesNotExist:
+            raise Http404("No such hub or order.")
+    return wrapper
+
+
 def forbidden(request, message):
-    return HttpResponseForbidden(render(request, "ordering/forbidden.html",
-                                        {"message": message}).content)
+    return render(request, "ordering/forbidden.html", {"message": message}, status=403)
 
 
 class OrderController:
@@ -58,6 +71,7 @@ class OrderController:
         return render(request, "ordering/hubs.html", {"rows": rows})
 
     # GET /hubs/<hub_id>/?brand=<id>  -- PlaceOrderView.showMenu(items)
+    @not_found_as_404
     def get_menu(self, request, hub_id):
         hub = self.hubs.get(hub_id)
         brands = self.menu_items.brands_at_hub(hub_id)
@@ -75,20 +89,24 @@ class OrderController:
         })
 
     # POST /order/quote/ (and GET to re-show) -- PlaceOrderView.showBreakdown(b)
+    @not_found_as_404
     def post_quote(self, request):
         customer = self.customers.for_user(request.user)
         if customer is None:
             return forbidden(request, "Log in with a customer account to place an order.")
         if request.method == "POST" and request.POST.get("from_menu"):
-            cart = {
-                "hub_id": int(request.POST["hub_id"]),
-                "brand_id": int(request.POST["brand_id"]),
-                "items": [
-                    {"menu_item_id": int(k[4:]), "quantity": int(v)}
-                    for k, v in request.POST.items()
-                    if k.startswith("qty_") and v.strip().isdigit() and int(v) > 0
-                ],
-            }
+            try:
+                cart = {
+                    "hub_id": int(request.POST["hub_id"]),
+                    "brand_id": int(request.POST["brand_id"]),
+                    "items": [
+                        {"menu_item_id": int(k[4:]), "quantity": int(v)}
+                        for k, v in request.POST.items()
+                        if k.startswith("qty_") and v.strip().isdigit() and int(v) > 0
+                    ],
+                }
+            except (KeyError, ValueError):
+                return HttpResponseBadRequest("Invalid cart form.")
             request.session[CART] = cart
         cart = request.session.get(CART)
         if not cart or not cart.get("items"):
@@ -99,6 +117,7 @@ class OrderController:
         return self._show_checkout(request, customer, cart, self._choices(request, customer))
 
     # POST /order/place/ -- PlaceOrderService.place -> showConfirmation / showHubBusy
+    @not_found_as_404
     def post_place_order(self, request):
         customer = self.customers.for_user(request.user)
         if customer is None:
@@ -138,6 +157,7 @@ class OrderController:
         return redirect("ordering:order-detail", order_no=order.order_no)
 
     # GET /orders/<order_no>/ -- PlaceOrderView.showConfirmation(order)
+    @not_found_as_404
     def get_order(self, request, order_no):
         customer = self.customers.for_user(request.user)
         order = self.orders.get(order_no)
@@ -218,6 +238,7 @@ class KitchenController:
         return redirect("ordering:kitchen-queue", hub_id=staff.hub_id)
 
     # GET /kitchen/<hub_id>/ -- KitchenQueueView.showQueue(orders) / showOrder(order)
+    @not_found_as_404
     def get_queue(self, request, hub_id):
         staff = self.staff_repo.for_user(request.user)
         if staff is None or staff.role != "KITCHEN" or staff.hub_id != hub_id:
@@ -230,6 +251,7 @@ class KitchenController:
         })
 
     # POST /kitchen/orders/<order_no>/confirm/ -- showResult(status)
+    @not_found_as_404
     def post_confirm(self, request, order_no):
         staff = self.staff_repo.for_user(request.user)
         try:
@@ -238,11 +260,14 @@ class KitchenController:
                                       f"{order.est_prep_minutes} min. Customer notified.")
         except NotYourHub as exc:
             return forbidden(request, str(exc))
-        except (IntakeError, IllegalTransition) as exc:
+        except IllegalTransition as exc:
             messages.error(request, f"{order_no}: {exc} The queue was refreshed.")
+        except IntakeError as exc:
+            messages.error(request, f"{order_no}: {exc}")
         return self._back(staff)
 
     # POST /kitchen/orders/<order_no>/reject/ -- showResult(status)
+    @not_found_as_404
     def post_reject(self, request, order_no):
         staff = self.staff_repo.for_user(request.user)
         choice = request.POST.get("reason_choice", "")
@@ -262,8 +287,10 @@ class KitchenController:
                                       "Customer notified.")
         except NotYourHub as exc:
             return forbidden(request, str(exc))
-        except (IntakeError, IllegalTransition) as exc:
+        except IllegalTransition as exc:
             messages.error(request, f"{order_no}: {exc} The queue was refreshed.")
+        except IntakeError as exc:
+            messages.error(request, f"{order_no}: {exc}")
         return self._back(staff)
 
     @staticmethod

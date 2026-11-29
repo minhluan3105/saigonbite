@@ -125,8 +125,8 @@ class PlaceOrderService:
         """Price a cart without saving anything (UC3 steps 2.1-5.1).
 
         items: [{"menu_item_id": int, "quantity": int}, ...]
-        Returns a PriceBreakdown whose ``lines`` and ``voucher_note`` fields are
-        filled for the view. Raises EmptyOrder, InvalidQuantity, MixedBrands,
+        Returns a BreakdownView: the PriceBreakdown plus the priced lines
+        (``hub_items``, ``quantities``), the voucher used and ``voucher_note``. Raises EmptyOrder, InvalidQuantity, MixedBrands,
         ItemUnavailable, DeliveryTooFar.
         """
         hub = self.hubs.get(hub_id)
@@ -147,9 +147,10 @@ class PlaceOrderService:
               expected_total=None):
         """Create the order (UC3 steps 6.1-6.4).
 
-        Post-condition: Order in PLACED with >= 1 OrderLine, price fields equal to
-        the breakdown shown (``expected_total``), an OrderStatusChange (- -> PLACED), a Payment (online AUTHORIZED,
-        cash PENDING), and the hub load count + 1.
+        Post-condition: Order in PLACED with >= 1 OrderLine, price fields equal
+        to the breakdown shown (checked with ``expected_total``), an
+        OrderStatusChange (- -> PLACED), a Payment (online AUTHORIZED, cash
+        PENDING), and the hub load count + 1.
         """
         if method not in PaymentMethod.allowed_for(customer.customer_type):
             raise PaymentMethodNotAllowed(
