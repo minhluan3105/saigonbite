@@ -1,0 +1,8 @@
+{% extends "ordering/base.html" %}{% block title %}Hub busy{% endblock %}
+{% block content %}
+<h1>{{ hub.name }} is busy</h1>
+<div class="msg error">{{ message }} No order was created.</div>
+<h2>Quieter hubs that sell the same brand</h2>
+{% if quieter %}<ul>{% for h in quieter %}<li><a href="{% url 'ordering:hub-menu' h.pk %}?brand={{ brand_id }}">{{ h.name }}</a> — {{ h.district }}</li>{% endfor %}</ul>
+{% else %}<p class="muted">No other hub can take this order right now. Please try again in a few minutes.</p>{% endif %}
+{% endblock %}

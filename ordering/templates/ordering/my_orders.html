@@ -1,0 +1,7 @@
+{% extends "ordering/base.html" %}{% load humanize_vnd %}{% block title %}My orders{% endblock %}
+{% block content %}
+<h1>My orders</h1>
+<table><tr><th>Order</th><th>Hub</th><th>Placed</th><th>Status</th><th class="num">Total</th></tr>
+{% for o in orders %}<tr><td><a href="{% url 'ordering:order-detail' o.order_no %}">{{ o.order_no }}</a></td><td>{{ o.hub.name }}</td><td>{{ o.placed_at|date:"d/m H:i" }}</td><td><span class="tag {{ o.status }}">{{ o.status }}</span></td><td class="num">{{ o.total|vnd }}</td></tr>
+{% empty %}<tr><td colspan="5" class="muted">No orders yet.</td></tr>{% endfor %}</table>
+{% endblock %}

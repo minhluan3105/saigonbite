@@ -1,34 +1,79 @@
-<!doctype html>
-<html lang="vi">
+{% load humanize_vnd %}<!doctype html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}SaigonBite OFDH{% endblock %}</title>
+  <title>{% block title %}SaigonBite{% endblock %} · SaigonBite OFDH</title>
   <style>
-    :root { --ink:#15181d; --muted:#6b7280; --line:#d7dce3; --bg:#ffffff; --panel:#f7f9fb; }
+    :root { --ink:#16191f; --muted:#5f6773; --line:#d9dee5; --bg:#fff; --panel:#f6f8fa;
+            --accent:#b4341f; --ok:#1d7a46; --okbg:#e8f5ee; --err:#a3261b; --errbg:#fdeceb;
+            --warn:#8a5a00; --warnbg:#fff4dc; }
     * { box-sizing:border-box; }
     body { margin:0; font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-           color:var(--ink); background:var(--bg); line-height:1.5; }
-    header { border-bottom:1px solid var(--line); padding:14px 20px; }
-    header strong { letter-spacing:-0.2px; }
-    header span { color:var(--muted); font-size:14px; }
-    main { max-width:860px; margin:0 auto; padding:24px 20px 48px; }
+           color:var(--ink); background:var(--bg); line-height:1.5; font-size:15px; }
+    header { border-bottom:1px solid var(--line); padding:12px 20px; display:flex;
+             align-items:center; gap:18px; flex-wrap:wrap; }
+    header .brand { font-weight:700; color:var(--accent); text-decoration:none; font-size:17px; }
+    header nav { display:flex; gap:14px; flex:1; }
+    header nav a { color:var(--ink); text-decoration:none; }
+    header .who { color:var(--muted); font-size:14px; display:flex; gap:10px; align-items:center; }
+    main { max-width:920px; margin:0 auto; padding:24px 20px 56px; }
     h1 { font-size:24px; margin:0 0 4px; letter-spacing:-0.3px; }
-    h2 { font-size:17px; margin:28px 0 10px; }
-    .sub { color:var(--muted); margin:0 0 20px; font-size:14px; }
+    h2 { font-size:17px; margin:26px 0 10px; }
+    .sub { color:var(--muted); margin:0 0 18px; font-size:14px; }
     table { width:100%; border-collapse:collapse; font-size:14px; }
-    th,td { border:1px solid var(--line); padding:8px 10px; text-align:left; }
+    th,td { border-bottom:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
     th { background:var(--panel); font-weight:600; }
+    td.num, th.num { text-align:right; white-space:nowrap; }
     a { color:#1d4ed8; }
-    .empty { color:var(--muted); font-style:italic; }
-    .note { background:var(--panel); border-left:3px solid var(--muted);
-            padding:10px 14px; font-size:13px; color:#374151; margin:20px 0; }
+    .btn { display:inline-block; border:1px solid var(--ink); background:var(--ink); color:#fff;
+           padding:8px 14px; border-radius:6px; font-size:14px; cursor:pointer; text-decoration:none; }
+    .btn.light { background:#fff; color:var(--ink); }
+    .btn.danger { background:var(--err); border-color:var(--err); }
+    .btn.ok { background:var(--ok); border-color:var(--ok); }
+    .linkbtn { background:none; border:0; color:#1d4ed8; cursor:pointer; padding:0; font-size:14px; }
+    input, select { font:inherit; padding:6px 8px; border:1px solid var(--line); border-radius:6px; }
+    input[type=number] { width:72px; }
+    label { font-size:14px; color:var(--muted); display:block; margin-bottom:3px; }
+    .field { margin-bottom:12px; }
+    .msg { padding:10px 14px; border-radius:6px; margin:0 0 14px; font-size:14px; }
+    .msg.success { background:var(--okbg); color:var(--ok); }
+    .msg.error { background:var(--errbg); color:var(--err); }
+    .msg.warning { background:var(--warnbg); color:var(--warn); }
+    .tag { display:inline-block; font-size:12px; padding:1px 8px; border-radius:10px;
+           background:var(--panel); border:1px solid var(--line); }
+    .tag.busy, .tag.REJECTED, .tag.CANCELLED, .tag.overdue, .tag.DECLINED { background:var(--errbg); color:var(--err); border-color:#f3c2be; }
+    .tag.quiet, .tag.CONFIRMED, .tag.AUTHORIZED { background:var(--okbg); color:var(--ok); border-color:#bfe3cd; }
+    .tag.PLACED, .tag.PENDING { background:var(--warnbg); color:var(--warn); border-color:#f0dcaa; }
+    .card { border:1px solid var(--line); border-radius:8px; padding:14px 16px; margin-bottom:14px; }
+    .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    @media (max-width:700px) { .grid2 { grid-template-columns:1fr; } }
+    .muted { color:var(--muted); }
+    .total td { font-weight:700; border-top:2px solid var(--ink); }
+    .tabs { display:flex; gap:8px; flex-wrap:wrap; margin:6px 0 14px; }
+    .tabs a { padding:5px 12px; border:1px solid var(--line); border-radius:16px; text-decoration:none; color:var(--ink); font-size:14px; }
+    .tabs a.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+    footer { color:var(--muted); font-size:12px; text-align:center; padding:20px; border-top:1px solid var(--line); }
   </style>
 </head>
 <body>
   <header>
-    <strong>SaigonBite OFDH</strong> &nbsp; <span>Team XX · RAD Sem01_2627 · Iteration 1 skeleton</span>
+    <a class="brand" href="{% url 'ordering:home' %}">SaigonBite</a>
+    <nav>
+      {% if user.customer %}<a href="{% url 'ordering:home' %}">Hubs</a><a href="{% url 'ordering:my-orders' %}">My orders</a>{% endif %}
+      {% if user.staff and user.staff.role == "KITCHEN" %}<a href="{% url 'ordering:kitchen' %}">Kitchen queue</a>{% endif %}
+    </nav>
+    <div class="who">
+      {% if user.is_authenticated %}
+        <span>{% if user.customer %}{{ user.customer.full_name }} · customer{% elif user.staff %}{{ user.staff.full_name }} · {{ user.staff.get_role_display|lower }}{% if user.staff.hub %} @ {{ user.staff.hub.name }}{% endif %}{% else %}{{ user.username }}{% endif %}</span>
+        <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="linkbtn">Log out</button></form>
+      {% else %}<a href="{% url 'login' %}">Log in</a>{% endif %}
+    </div>
   </header>
-  <main>{% block content %}{% endblock %}</main>
+  <main>
+    {% for m in messages %}<div class="msg {{ m.tags }}">{{ m }}</div>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer>SaigonBite OFDH · Team 09 · RAD Sem01_2627 · Part 3 (Sprint 2) build</footer>
 </body>
 </html>

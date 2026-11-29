@@ -1,0 +1,24 @@
+{% extends "ordering/base.html" %}{% load humanize_vnd %}{% block title %}{{ hub.name }}{% endblock %}
+{% block content %}
+<p class="muted"><a href="{% url 'ordering:home' %}">← All hubs</a></p>
+<h1>{{ hub.name }}</h1>
+<p class="sub">{{ hub.address }} · Step 2 — add items and quantities (one brand per order).</p>
+{% if busy %}<div class="msg warning">This hub is busy right now. You can build a cart, but the order will be refused at confirmation.</div>{% endif %}
+<div class="tabs">{% for b in brands %}<a class="{% if b == brand %}on{% endif %}" href="?brand={{ b.pk }}">{{ b.name }}</a>{% endfor %}</div>
+{% if brand %}
+<form method="post" action="{% url 'ordering:order-quote' %}">{% csrf_token %}
+  <input type="hidden" name="from_menu" value="1"><input type="hidden" name="hub_id" value="{{ hub.pk }}"><input type="hidden" name="brand_id" value="{{ brand.pk }}">
+  <table>
+    <tr><th>Item</th><th class="num">Price at this hub</th><th class="num">Quantity</th></tr>
+    {% for hi, q in rows %}
+    <tr>
+      <td><strong>{{ hi.menu_item.name }}</strong> <span class="muted">· {{ hi.menu_item.name_en }}</span><br><span class="muted">{{ hi.menu_item.description }}</span></td>
+      <td class="num">{{ hi.price|vnd }}</td>
+      <td class="num"><input type="number" name="qty_{{ hi.menu_item_id }}" min="0" max="20" value="{{ q }}" aria-label="Quantity of {{ hi.menu_item.name }}"></td>
+    </tr>
+    {% empty %}<tr><td colspan="3" class="muted">Nothing available at this hub for {{ brand.name }}.</td></tr>{% endfor %}
+  </table>
+  <p style="margin-top:16px"><button class="btn">Review price →</button></p>
+</form>
+{% endif %}
+{% endblock %}

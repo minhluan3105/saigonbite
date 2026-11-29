@@ -1,0 +1,33 @@
+{% extends "ordering/base.html" %}{% load humanize_vnd %}{% block title %}Kitchen queue{% endblock %}
+{% block content %}
+<h1>Incoming orders · {{ hub.name }}</h1>
+<p class="sub">UC7 — oldest first. Answer within {{ limit }} minutes; older orders are marked Overdue (A-09). <a href="">Refresh</a></p>
+{% for o in orders %}
+<div class="card">
+  <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+    <strong>{{ o.order_no }}</strong>
+    <span>{% if o.is_overdue %}<span class="tag overdue">Overdue · {{ o.age_minutes }} min</span>{% else %}<span class="tag PLACED">Waiting · {{ o.age_minutes }} min</span>{% endif %}</span>
+  </div>
+  <p class="muted" style="margin:4px 0 8px">{{ o.customer.full_name }} · {{ o.delivery_address_text }} · {{ o.get_payment_method_display }} · total {{ o.total|vnd }}</p>
+  <table>{% for l in o.lines.all %}<tr><td>{{ l.quantity }} × {{ l.menu_item.name }}</td><td class="muted">{{ l.menu_item.item_code }}</td></tr>{% endfor %}</table>
+  <div class="grid2" style="margin-top:12px">
+    <form method="post" action="{% url 'ordering:kitchen-confirm' o.order_no %}">{% csrf_token %}
+      <label for="prep-{{ o.pk }}">Estimated prep time (minutes)</label>
+      <input id="prep-{{ o.pk }}" type="number" name="est_prep" min="1" max="120" value="15" required>
+      <button class="btn ok">Confirm</button>
+    </form>
+    <form method="post" action="{% url 'ordering:kitchen-reject' o.order_no %}">{% csrf_token %}
+      <label for="reason-{{ o.pk }}">Reject reason</label>
+      <select id="reason-{{ o.pk }}" name="reason_choice"><option value="">— choose —</option>{% for r in reasons %}<option>{{ r }}</option>{% endfor %}</select>
+      <select name="sold_out_item" aria-label="Sold-out item"><option value="">sold-out item…</option>{% for l in o.lines.all %}<option value="{{ l.menu_item.item_code }}">{{ l.menu_item.name }}</option>{% endfor %}</select>
+      <input name="reason_detail" placeholder="details (optional)" style="margin-top:6px;width:100%">
+      <button class="btn danger" style="margin-top:6px">Reject</button>
+    </form>
+  </div>
+</div>
+{% empty %}<p class="muted">No incoming orders. New orders appear here when customers place them (UC3).</p>{% endfor %}
+<h2>Recently answered</h2>
+<table><tr><th>Order</th><th>Status</th><th>By</th><th>Detail</th></tr>
+{% for o in decided %}<tr><td>{{ o.order_no }}</td><td><span class="tag {{ o.status }}">{{ o.status }}</span></td><td>{{ o.decided_by.full_name }}</td><td class="muted">{% if o.status == "CONFIRMED" %}prep {{ o.est_prep_minutes }} min{% else %}{{ o.reject_reason }}{% endif %}</td></tr>
+{% empty %}<tr><td colspan="4" class="muted">None yet.</td></tr>{% endfor %}</table>
+{% endblock %}

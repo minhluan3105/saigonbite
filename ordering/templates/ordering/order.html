@@ -1,0 +1,26 @@
+{% extends "ordering/base.html" %}{% load humanize_vnd %}{% block title %}{{ order.order_no }}{% endblock %}
+{% block content %}
+<h1>Order {{ order.order_no }} <span class="tag {{ order.status }}">{{ order.status }}</span></h1>
+<p class="sub">{{ order.hub.name }} · placed {{ order.placed_at|date:"d/m/Y H:i" }} · deliver to {{ order.delivery_address_text }}</p>
+{% if order.status == "PLACED" %}<div class="msg warning">Waiting for the kitchen to confirm (usually within 5 minutes). Refresh to see updates.</div>
+{% elif order.status == "CONFIRMED" %}<div class="msg success">The kitchen confirmed your order. Ready in about {{ order.est_prep_minutes }} minutes.</div>
+{% elif order.status == "REJECTED" %}<div class="msg error">The kitchen rejected your order: {{ order.reject_reason }}{% if payment.status == "REFUNDED" %} — your online payment was refunded.{% endif %}</div>{% endif %}
+<div class="grid2">
+  <div>
+    <table>
+      {% for l in lines %}<tr><td>{{ l.quantity }} × {{ l.menu_item.name }}</td><td class="num">{{ l.line_total|vnd }}</td></tr>{% endfor %}
+      <tr><td>Subtotal</td><td class="num">{{ order.subtotal|vnd }}</td></tr>
+      <tr><td>Delivery fee ({{ order.distance_km }} km)</td><td class="num">{{ order.delivery_fee|vnd }}</td></tr>
+      {% if order.surcharge %}<tr><td>Small-order surcharge</td><td class="num">{{ order.surcharge|vnd }}</td></tr>{% endif %}
+      {% if order.quiet_hub_discount %}<tr><td>Quiet-hub discount</td><td class="num">−{{ order.quiet_hub_discount|vnd }}</td></tr>{% endif %}
+      {% if order.voucher_discount %}<tr><td>Voucher {{ order.voucher.code }}</td><td class="num">−{{ order.voucher_discount|vnd }}</td></tr>{% endif %}
+      <tr class="total"><td>Total</td><td class="num">{{ order.total|vnd }}</td></tr>
+    </table>
+    <p class="muted">Payment: {{ order.get_payment_method_display }} · {{ payment.payment_no }} <span class="tag {{ payment.status }}">{{ payment.status }}</span></p>
+  </div>
+  <div>
+    <h2 style="margin-top:0">Status history</h2>
+    <table>{% for h in history %}<tr><td>{{ h.changed_at|date:"H:i:s" }}</td><td>{{ h.from_status|default:"—" }} → {{ h.to_status }}</td><td class="muted">{{ h.changed_by }}{% if h.reason %} · {{ h.reason }}{% endif %}</td></tr>{% endfor %}</table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "ordering/base.html" %}{% load humanize_vnd %}{% block title %}Checkout{% endblock %}
+{% block content %}
+<p class="muted"><a href="{{ menu_url }}">← Change items</a></p>
+<h1>Checkout · {{ hub.name }}</h1>
+<p class="sub">Steps 3–6 — delivery address, voucher, payment. The total below is the price you will pay.</p>
+{% if error %}<div class="msg error">{{ error }}</div>{% endif %}
+<form method="post" action="{% url 'ordering:order-quote' %}">{% csrf_token %}
+<div class="grid2">
+  <div>
+    <div class="field"><label for="address">Delivery address</label>
+      <select id="address" name="address_id">{% for a in addresses %}<option value="{{ a.pk }}" {% if a == address %}selected{% endif %}>{{ a }}</option>{% endfor %}</select></div>
+    <div class="field"><label for="voucher">Voucher code (optional, one per order)</label>
+      <input id="voucher" name="voucher_code" value="{{ code }}" placeholder="e.g. SAIGON10"></div>
+    <div class="field"><label for="method">Payment method</label>
+      <select id="method" name="payment_method">{% for m, label in methods %}<option value="{{ m }}" {% if m == method %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+    <button class="btn light">Update price</button>
+  </div>
+  <div>
+    {% if b %}
+    <table>
+      {% for hi, q, lt in b.rows %}<tr><td>{{ q }} × {{ hi.menu_item.name }}</td><td class="num">{{ lt|vnd }}</td></tr>{% endfor %}
+      <tr><td>Subtotal</td><td class="num">{{ b.subtotal|vnd }}</td></tr>
+      <tr><td>Delivery fee ({{ b.distance_km }} km)</td><td class="num">{{ b.delivery_fee|vnd }}</td></tr>
+      {% if b.surcharge %}<tr><td>Small-order surcharge</td><td class="num">{{ b.surcharge|vnd }}</td></tr>{% endif %}
+      {% if b.quiet_hub_discount %}<tr><td>Quiet-hub discount</td><td class="num">−{{ b.quiet_hub_discount|vnd }}</td></tr>{% endif %}
+      {% if b.voucher_discount %}<tr><td>Voucher {{ b.voucher.code }}</td><td class="num">−{{ b.voucher_discount|vnd }}</td></tr>{% endif %}
+      <tr class="total"><td>Total</td><td class="num">{{ b.total|vnd }}</td></tr>
+    </table>
+    {% if b.voucher_note %}<div class="msg warning" style="margin-top:10px">{{ b.voucher_note }} The order continues without a voucher discount.</div>{% endif %}
+    <input type="hidden" name="expected_total" value="{{ b.total }}">
+    <p style="margin-top:16px"><button class="btn ok" formaction="{% url 'ordering:order-place' %}">Confirm order · {{ b.total|vnd }}</button></p>
+    {% endif %}
+  </div>
+</div>
+</form>
+{% endblock %}

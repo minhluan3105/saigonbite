@@ -28,7 +28,7 @@ DEBUG = True
 
 # DEBUG=True thì Django tự cho localhost, 127.0.0.1 và testserver.
 # Khi triển khai thật (DEBUG=False) phải điền tên miền vào đây.
-ALLOWED_HOSTS = []
+
 
 
 # Application definition
@@ -124,3 +124,15 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# Login (precondition of UC3 and UC7: the actor is logged in)
+LOGIN_URL = "login"
+LOGIN_REDIRECT_URL = "ordering:home"
+LOGOUT_REDIRECT_URL = "login"
+ALLOWED_HOSTS = ["localhost", "127.0.0.1", "testserver"]
+
+LOGGING = {
+    "version": 1,
+    "handlers": {"console": {"class": "logging.StreamHandler"}},
+    "loggers": {"saigonbite": {"handlers": ["console"], "level": "INFO"}},
+}
