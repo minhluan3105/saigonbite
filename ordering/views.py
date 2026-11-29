@@ -249,6 +249,8 @@ class KitchenController:
         detail = request.POST.get("reason_detail", "").strip()
         sold_out = request.POST.get("sold_out_item", "") if choice == "Item sold out" else ""
         reason = choice if choice and choice != "Other" else ""
+        if sold_out:
+            reason = f"{reason} ({sold_out})"
         if detail:
             reason = f"{reason}: {detail}" if reason else detail
         if choice == "Item sold out" and not sold_out:
