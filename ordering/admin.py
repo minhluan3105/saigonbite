@@ -1,11 +1,14 @@
-"""Django admin chỉ để vận hành và xem nhanh dữ liệu khi phát triển.
+"""Django admin: operations and quick data inspection during development only.
 
-Theo yêu cầu đề bài, phần CRUD được chấm phải là màn hình do nhóm tự dựng
-(UC #14), KHÔNG được dùng admin thay cho nó.
+The graded CRUD screens (UC14) must be team-built pages, not this admin.
 """
 
 from django.contrib import admin
 
-from ordering.models import Brand, Customer, Hub, MenuItem, Order, OrderLine, Voucher
+from ordering.models import (
+    Brand, Customer, DeliveryAddress, Hub, HubMenuItem, MenuItem, Order, OrderLine,
+    OrderStatusChange, Payment, Staff, Voucher,
+)
 
-admin.site.register([Hub, Brand, MenuItem, Customer, Voucher, Order, OrderLine])
+admin.site.register([Hub, Brand, MenuItem, HubMenuItem, Customer, DeliveryAddress, Staff,
+                     Voucher, Order, OrderLine, OrderStatusChange, Payment])
