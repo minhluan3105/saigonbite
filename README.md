@@ -5,8 +5,9 @@ Võ Minh Luân — 523V0010 (UC3, UC7) · Nguyễn Khánh Duy — 523K0036 (UC14
 
 Release **v0.2-part3** (Sprint 2 / Part 3): UC3 *Place an order* and UC7 *Confirm or
 reject an incoming order* run end to end in one web app on one SQLite database.
-UC14 and UC16 are modelled (diagrams in `UC14_ManageMenu/`, `UC16_Reports/`) and
-not implemented in this release.
+UC14 and UC16 (owner: Duy) are modelled in Part 2 (their model files are
+committed by Duy to `UC14_ManageMenu/` and `UC16_Reports/`) and are not
+implemented in this release.
 
 ## Run it locally (report section 5.2)
 
@@ -94,7 +95,7 @@ ordering/
   management/commands/seed_demo.py
 docs/                  design-to-code trace, SQL, test results, decisions, AI usage log
 scripts/               export_sql.sh, test_report.py
-UC3_PlaceOrder/ UC7_ConfirmRejectOrder/ UC14_ManageMenu/ UC16_Reports/   Part 2 models
+UC3_PlaceOrder/ UC7_ConfirmRejectOrder/   Part 2 models of Luân's use cases (UC14/UC16 folders: Duy)
 ```
 
 ## Use cases and owners
