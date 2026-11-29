@@ -1,14 +1,13 @@
 # Checkpoint
 
-**25/10/2026 ~10:30 — bộ khung Iteration 1 đã chạy.**
+**29/11/2026 — Sprint 2 (Part 3) code: release v0.2-part3.**
 
-- Đang làm gì: dựng nền để D1 của I1 (26/10) không mất thời gian cài đặt.
-- Đã tới đâu: Django 5.2.18 + SQLite chạy; cấu trúc ba lớp đủ bốn tầng; 7 persistent
-  class nháp v1; luật giá và vòng đời đơn viết thành code kèm test; seed 1 hub /
-  1 brand / 5 món / 1 khách / 1 voucher; 10 test PASS; 3 trang mở được.
-- Chưa có: use case description, activity diagram, SSD, domain model chính thức,
-  màn hình đặt hàng, Figma, CRUD matrix.
-- Bước đầu tiên khi quay lại (D1, 26/10): ghi feedback của giảng viên, viết requirements
-  list có FR/NFR ID, backlog, và **CRUD matrix nháp** — trước khi chốt domain model.
-- Cảnh báo: `models.py` và `domain/order_states.py` là **nháp v1**. Chốt ở D2 rồi mới
-  vẽ hình; đừng vẽ hình theo code nháp.
+- Đang làm gì: Part 3 (nộp 12:30 thứ Hai 30/11) — code UC3 + UC7 theo thiết kế Part 2, test, bằng chứng.
+- Đã tới đâu: models 12 lớp theo domain model cuối; domain (PlaceOrderService, PricingPolicy,
+  OrderIntakeService, OrderStateMachine); repository + gateway mô phỏng; 2 controller; giao diện
+  web đi được UC3 → UC7; seed 3 hub (quiet / normal / busy) + tài khoản demo; 15 test xanh;
+  SQL xuất ở `docs/sql/`, bảng test ở `docs/testing/`; truy vết thiết kế ↔ code ở
+  `docs/design-to-code.md` (mục 4 ghi 10 chỗ khác thiết kế).
+- Chưa có: UC14, UC16 (Duy, chỉ có mô hình); nút khách hủy đơn; báo động quản lý khi Overdue.
+- Bước đầu tiên khi quay lại: Luân đọc `TOM-TAT.md` trong thư mục bằng chứng Part 3 ở workspace,
+  chạy demo theo README mục "Demo script", tự giải thích được 5 lớp chính.
