@@ -20,15 +20,15 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
-# Dự án học phần RAD — chạy nội bộ, không triển khai thật.
+# RAD course project: runs locally only, not deployed to a public server.
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = 'django-insecure-j*+ki71!@&c3)wlt)vi!e0z6sp*_16*-ao_o9%ccf)0rcauc3a'
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-# DEBUG=True thì Django tự cho localhost, 127.0.0.1 và testserver.
-# Khi triển khai thật (DEBUG=False) phải điền tên miền vào đây.
+# ALLOWED_HOSTS is set at the end of this file (local hosts only).
+# A real deployment (DEBUG=False) must list its domain name there.
 
 
 

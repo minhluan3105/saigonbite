@@ -1,6 +1,7 @@
-"""Lớp DATA ACCESS — chỗ duy nhất chạm vào ORM.
+"""DATA ACCESS layer: the only place that touches the ORM.
 
-models.py khai báo bảng; repositories.py là các object truy cập dữ liệu mà
-sequence diagram "có data access" sẽ vẽ. View và domain không tự gọi
-MenuItem.objects.filter(...) — gọi qua repository ở đây.
+models.py declares the tables; repositories.py holds the data access objects
+drawn in the sequence diagrams with data access; gateways.py holds the
+payment and notification simulators. Views and domain code never call
+MenuItem.objects.filter(...) themselves; they go through a repository here.
 """

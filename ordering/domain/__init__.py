@@ -1,6 +1,7 @@
-"""Lớp DOMAIN — luật nghiệp vụ.
+"""DOMAIN layer: business rules.
 
-Không import models của Django ở đây. Mọi hàm nhận vào giá trị thuần và trả ra
-giá trị thuần, nên kiểm được mà không cần database. Đó là lý do tách lớp:
-sequence diagram vẽ được đúng như code chạy.
+Nothing here imports Django models. Functions take plain values (or objects
+handed in by a repository) and return plain values, so the rules can be
+tested without a database. That is why the layers are separate: the
+sequence diagrams can be drawn exactly as the code runs.
 """
