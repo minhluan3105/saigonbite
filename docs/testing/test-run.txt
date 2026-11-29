@@ -1,0 +1,67 @@
+# python manage.py test ordering -v 2   (29/11/2026 21:41, commit 97f4532)
+
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+test_INT_TC01_one_order_from_customer_to_kitchen_and_back (ordering.tests.test_integration.OneOrderThroughUC3AndUC7.test_INT_TC01_one_order_from_customer_to_kitchen_and_back)
+INT-TC01 | One order goes UC3 -> UC7 through the web pages with the same price everywhere ... ok
+test_UC3_TC01_cash_order_meets_post_condition (ordering.tests.test_uc3_place_order.PlaceOrderTests.test_UC3_TC01_cash_order_meets_post_condition)
+UC3-TC01 | Cash order creates a PLACED order that matches the breakdown shown ... ok
+test_UC3_TC02_online_payment_and_voucher (ordering.tests.test_uc3_place_order.PlaceOrderTests.test_UC3_TC02_online_payment_and_voucher)
+UC3-TC02 | Online payment is AUTHORIZED and one valid voucher is applied ... ok
+test_UC3_TC04_invalid_voucher_continues_without_discount (ordering.tests.test_uc3_place_order.PlaceOrderTests.test_UC3_TC04_invalid_voucher_continues_without_discount)
+UC3-TC04 | Invalid voucher: the order continues without discount and the reason is shown ... ok
+test_UC3_TC05_address_outside_delivery_area (ordering.tests.test_uc3_place_order.PlaceOrderTests.test_UC3_TC05_address_outside_delivery_area)
+UC3-TC05 | Address farther than 10 km is refused (exception 3.1) ... ok
+test_UC3_TC06_busy_hub_refuses_and_suggests_quieter_hubs (ordering.tests.test_uc3_place_order.PlaceOrderTests.test_UC3_TC06_busy_hub_refuses_and_suggests_quieter_hubs)
+UC3-TC06 | Busy hub: no order, quieter hubs suggested (exception 6.1, FR-06) ... ok
+test_UC3_TC07_item_became_unavailable (ordering.tests.test_uc3_place_order.PlaceOrderTests.test_UC3_TC07_item_became_unavailable)
+UC3-TC07 | Item became unavailable before confirmation (exception 6.2) ... ok
+test_UC3_TC08_declined_payment_cancels_order (ordering.tests.test_uc3_place_order.PlaceOrderTests.test_UC3_TC08_declined_payment_cancels_order)
+UC3-TC08 | Declined online payment cancels the order (exception 6.3) ... ok
+test_UC7_TC01_confirm_with_prep_time (ordering.tests.test_uc7_confirm_reject.ConfirmRejectTests.test_UC7_TC01_confirm_with_prep_time)
+UC7-TC01 | Confirm: CONFIRMED with prep time, change recorded, customer notified, leaves queue ... ok
+test_UC7_TC02_reject_refunds_online_payment (ordering.tests.test_uc7_confirm_reject.ConfirmRejectTests.test_UC7_TC02_reject_refunds_online_payment)
+UC7-TC02 | Reject a paid-online order: REJECTED with reason, refund requested, customer notified ... ok
+test_UC7_TC03_reject_sold_out_hides_item_at_this_hub (ordering.tests.test_uc7_confirm_reject.ConfirmRejectTests.test_UC7_TC03_reject_sold_out_hides_item_at_this_hub)
+UC7-TC03 | Reject because an item is sold out hides it at this hub only (exception 3b) ... ok
+test_UC7_TC04_reject_without_reason_is_refused (ordering.tests.test_uc7_confirm_reject.ConfirmRejectTests.test_UC7_TC04_reject_without_reason_is_refused)
+UC7-TC04 | Reject without a reason is refused and the order is unchanged ... ok
+test_UC7_TC05_cancelled_meanwhile_cannot_be_confirmed (ordering.tests.test_uc7_confirm_reject.ConfirmRejectTests.test_UC7_TC05_cancelled_meanwhile_cannot_be_confirmed)
+UC7-TC05 | Order cancelled meanwhile: confirm is refused by the state machine (exception 3c) ... ok
+test_UC7_TC06_staff_of_other_hub_is_refused (ordering.tests.test_uc7_confirm_reject.ConfirmRejectTests.test_UC7_TC06_staff_of_other_hub_is_refused)
+UC7-TC06 | Staff can only answer orders of their own hub (precondition) ... ok
+test_UC3_TC03_price_breakdown_rules (ordering.tests.test_uc3_place_order.PricingPolicyTests.test_UC3_TC03_price_breakdown_rules)
+UC3-TC03 | PricingPolicy computes fee, surcharge, quiet-hub and voucher discounts (FR-03) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 4.065s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Found 15 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: messages, staticfiles
+  Apply all migrations: admin, auth, contenttypes, ordering, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying ordering.0001_initial... OK
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).
