@@ -61,3 +61,9 @@ seed data only, which does not count as CRUD.
 ## Sprint 3 status — 7 Dec 2026
 
 UC14 is implemented by 523V0010 from this design: `ordering/domain/catalogue.py` (CatalogueService), CatalogueController in `ordering/views.py`, pages `catalogue.html` and `item_form.html`, tests `ordering/tests/test_uc14_catalogue.py` (5/5 pass). Deviation: the DRAFT state is not stored.
+
+## Review notes (523K0036)
+
+- The MenuItem state machine is easy to follow: DRAFT → ACTIVE → ARCHIVED, and the archive guard [no open orders] matches the exception in the use case description.
+- The design has a DRAFT state, but the code does not store it. The state machine diagram should note this difference.
+- test-cases.md lists only TC01–TC02, while this README and the video script mention five tests (TC01–TC05). The table should list all five.
