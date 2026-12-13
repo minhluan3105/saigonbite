@@ -55,3 +55,11 @@ The data the two reports read is already produced by UC3 and UC7 in the shared d
 Note: in v0.2-part3 no order reaches DELIVERED yet (UC8 onwards are out of scope), so a
 sales report built on A-11 would show zero revenue on demo data; a workload report
 (orders, confirmations, rejections per hub) has data today.
+
+## Consistency review (523K0036)
+
+Author: 523K0036 · AI-assisted (Claude), reviewed by 523K0036. Checked against the use case description, design classes, sequence diagram (Figure 3.4.4), final DCD (Figure 3.4.5), Hub load state machine (Figure 2.2.4-iv) and the tables of the shared database.
+
+1. **`getExport(reportId, format)` has no report to point to.** The final DCD says reports are not persistent (computed on request), so no `reportId` exists. Fix: `getExport(type, from, to, hubIds, format)`, which builds the report again from the same parameters and passes it to `export(report, format)`.
+2. **Busy / Quiet / Paused minutes have no data source.** The workload report sums the minutes each hub spends in Busy, Quiet and Paused (Figure 2.2.4-iv), but no table stores the history of the hub load status: `ordering_hub` keeps only the current status and `ordering_orderstatuschange` records orders, not hubs. Fix: add a `HubStatusChange` class and table (hub, from, to, changed_at), or drop the minutes from the report and keep orders per hour, peak load % and rejections.
+3. **The sequence diagram never reads the hubs.** Peak load % needs each hub's `capacityUnits`, and an empty hub filter means all hubs, but Figure 3.4.4 calls only `statusChanges` and `deliveredOrders`. Fix: add `hubs(hubIds)` on `ReportQueryRepository` before `create(changes, hubs)`.
